@@ -100,7 +100,7 @@ export const t = {
     "whoTitle": "谁来做",
     "whoBody": "Ryan Kearney 是美国人，住在成都，有四川大学的MBA。2021年1月到2022年3月，他在波士顿一家货代兼报关公司做进口操作。上面三个系统都是他做的，新询盘也由他先回。Kenny 是成都的开发者，做后端和服务器，需要时加入项目。成都寰桥和美国的 Global Edge Strategies LLC 是姊妹公司，创始人是同一个人。",
     "cta": "加微信",
-    "factoryLink": "工厂英文官网诊断"
+    "factoryLink": "工厂的英文官网和海外客户开发"
   },
   auditLead: {
     title: '海外买家看了你的官网，',
