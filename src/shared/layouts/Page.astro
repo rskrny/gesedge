@@ -15,8 +15,9 @@ interface Props {
   path: string; // '/services/'
   alt?: string; // equivalent page on the other site, for hreflang
   noindex?: boolean;
+  footerEmail?: string;
 }
-const { title, description, path, noindex } = Astro.props;
+const { title, description, path, noindex, footerEmail = EMAIL } = Astro.props;
 const alt = ZH_LIVE ? Astro.props.alt : undefined; // no cross-site links until both sites are live
 const zh = SITE === 'zh';
 const other = zh ? 'en' : 'zh';
@@ -97,7 +98,7 @@ const here = (href: string) => path.startsWith(href);
             {zh
               ? <><li><a href="/privacy/">{t.footer.privacy}</a></li></>
               : <><li><a href="/china/">Companies in China</a></li><li><a href="/exporters/">For exporters</a></li><li><a href="/privacy/">Privacy</a></li></>}
-            <li><a href={`mailto:${EMAIL}`}>{EMAIL}</a></li>
+            <li><a href={`mailto:${footerEmail}`}>{footerEmail}</a></li>
           </ul>
         </div>
       </div>

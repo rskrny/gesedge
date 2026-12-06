@@ -15,6 +15,7 @@ export const SAMPLE_READY = false;
 export const CANONICAL = { en: 'https://gesedge.com', zh: 'https://huanqiao.gesedge.com' };
 
 export const EMAIL = 'ryan@gesedge.com';
+export const EXPORT_CONTACT = { email: 'ryan@huanqiao.gesedge.com', wechat: 'Slamjacket' };
 // Google Calendar appointment schedule on Ryan's own account (replaced cal.com 2026-10-07).
 export const BOOKING = 'https://calendar.google.com/calendar/appointments/schedules/AcZssZ0vmgKzZ5ejbPVvOwI0EFl_n39SL04N0ERIhPtckQdvdGsow0UlkA7_GgK7SxtMQgDs28ZbrIz3';
 
