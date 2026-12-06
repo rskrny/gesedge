@@ -1,0 +1,23 @@
+---
+import Page from '../../shared/layouts/Page.astro';
+import ExporterServices from '../../shared/components/ExporterServices.astro';
+import { CANONICAL, EXPORT_CONTACT } from '../../shared/site';
+import { service, graph, faqPage } from '../../shared/schema';
+import { t } from '../copy';
+
+const a = t.audit;
+const groups = [
+  { title: a.monthlyTitle, items: a.monthly },
+  { title: a.factoryTitle, items: a.factory },
+  { title: a.limitsTitle, items: a.limits },
+];
+---
+<Page title="英文官网和海外客户开发 | 成都寰桥" description="成都寰桥为出口工厂建设英文官网，研究和联系合适的海外客户。查看费用、合作分工和常见问题。" path="/export-services/" alt="/export-services/" footerEmail={EXPORT_CONTACT.email}>
+  <script slot="head" type="application/ld+json" set:html={graph(
+    service({ name: '英文官网和海外客户开发', url: CANONICAL.zh + '/export-services/', provider: 'hq', area: 'CN', description: '成都寰桥为出口工厂建设英文官网，研究和联系合适的海外客户。查看费用、合作分工和常见问题。', offers: [
+      { name: '启动', currency: 'CNY', price: 19800 },
+      { name: '海外客户开发', currency: 'CNY', price: 4800, perMonth: true },
+    ] }), faqPage(a.faq),
+  )} />
+  <ExporterServices title="英文官网和海外客户开发" offer={a.offer} minimum={a.minimum} groups={groups} faqTitle={a.faqTitle} faq={a.faq} auditHref="/audit/" auditLink="返回海外买家视角诊断" />
+</Page>

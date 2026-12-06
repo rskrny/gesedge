@@ -1,0 +1,55 @@
+---
+interface Props {
+  title: string;
+  offer: Array<{ name: string; body: string }>;
+  minimum: string;
+  groups: Array<{ title: string; items: string[] }>;
+  faqTitle: string;
+  faq: Array<{ q: string; a: string }>;
+  auditHref: string;
+  auditLink: string;
+}
+const { title, offer, minimum, groups, faqTitle, faq, auditHref, auditLink } = Astro.props;
+---
+<div class="wrap service-head">
+  <a href={auditHref}>{auditLink}</a>
+  <h1 class="display h1">{title}</h1>
+  <div class="offers">
+    {offer.map(({ name, body }) => <div><h2 class="h3">{name}</h2><p>{body}</p></div>)}
+  </div>
+  <p class="minimum">{minimum}</p>
+</div>
+<section class="service-section">
+  <div class="wrap responsibilities">
+    {groups.map(({ title, items }) => (
+      <div><h2 class="h3">{title}</h2><ul>{items.map((item) => <li>{item}</li>)}</ul></div>
+    ))}
+  </div>
+</section>
+<section class="service-section">
+  <div class="wrap">
+    <h2 class="display h2">{faqTitle}</h2>
+    <dl class="faq">
+      {faq.map(({ q, a }) => <div><dt>{q}</dt><dd>{a}</dd></div>)}
+    </dl>
+  </div>
+</section>
+<style>
+  .wrap { max-width: 1680px; }
+  .service-head { padding-block: clamp(36px, 5vw, 72px) 34px; }
+  .service-head h1 { margin: 14px 0 24px; }
+  .offers, .responsibilities, .faq { display: grid; gap: 16px clamp(22px, 3vw, 48px); grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .offers > div, .faq > div { border-top: 1px solid var(--line); padding-top: 12px; }
+  .offers p { margin: 8px 0 0; color: var(--muted); }
+  .minimum { margin: 18px 0 0; }
+  .service-section { padding-block: 30px; }
+  .responsibilities { grid-template-columns: repeat(3,minmax(0,1fr)); }
+  ul { padding-inline-start: 1.25em; margin: 10px 0 0; color: var(--muted); }
+  li + li { margin-top: 8px; }
+  .faq { margin: 16px 0 0; }
+  dt { font-weight: 600; }
+  dd { margin: 4px 0 0; color: var(--muted); }
+  @media (max-width: 760px) {
+    .offers, .responsibilities, .faq { grid-template-columns: 1fr; }
+  }
+</style>

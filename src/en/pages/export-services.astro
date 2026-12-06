@@ -1,0 +1,31 @@
+---
+import Page from '../../shared/layouts/Page.astro';
+import ExporterServices from '../../shared/components/ExporterServices.astro';
+import { CANONICAL, EXPORT_CONTACT } from '../../shared/site';
+import { service, graph, faqPage } from '../../shared/schema';
+
+const offer = [
+  { name: 'Setup, ¥19,800', body: 'An English website of five to eight pages with English product content, an inquiry log that records where each inquiry came from, and an initial list of about 50 target companies. Half is paid at signing and half when the website goes live.' },
+  { name: 'Buyer outreach, ¥4,800 a month', body: 'Six months minimum, billed quarterly in advance. We research target companies and follow up with them in English each month.' },
+];
+const groups = [
+  { title: 'What we do each month', items: ['Research at least 25 target companies and record the decision-maker’s role, a public contact channel and why each company fits your products.', 'Send outreach in English from your factory’s email domain after you approve the list in writing and authorize sending.', 'Follow up and send you a report in Chinese.'] },
+  { title: 'What your factory does', items: ['Send product details, photos, specifications, certificates, price ranges, minimum order quantities and lead times within 14 days of signing.', 'Quote within two working days of an inquiry. The owner or export manager joins kickoff and monthly reviews.', 'Outreach pauses if materials are late or quotes are repeatedly late. The service period is extended so paid months are not used up.'] },
+  { title: 'What we leave with you', items: ['Your factory quotes, sends samples, signs sales contracts, collects payment, exports and handles after-sales. Huanqiao does not handle goods or payments or act as an import-export or sourcing agent.', 'The factory pays for advertising, trade fairs and samples.', 'Inquiries and orders depend on your products, prices, certificates, market and follow-up speed. We guarantee neither.'] },
+];
+const faq = [
+  { q: 'Who is this for?', a: 'We prioritize manufacturers in Sichuan and Chongqing that can quote, send samples and provide the certifications their market requires. We work with conventional food companies. Marketing for those products covers origin, process and test results only. We don’t take supplements, medical products, cosmetics, children’s products, batteries, chemicals, or products sold only on price.' },
+  { q: 'Can we pay on commission?', a: 'A first-order bonus can be agreed in writing for target companies that both sides have registered. Setup and outreach are fixed-fee services.' },
+  { q: 'Do I need an English website already?', a: 'Setup includes building the site. Factories with an existing English website can start with the audit.' },
+  { q: 'Can you issue fapiao?', a: 'Yes. Your contract is with Chengdu Huanqiao. Prices include tax. Huanqiao issues fapiao.' },
+];
+---
+<Page title="English websites and buyer outreach | Chengdu Huanqiao" description="Setup and monthly buyer outreach for Chinese manufacturers. See prices, responsibilities and terms." path="/export-services/" alt="/export-services/" footerEmail={EXPORT_CONTACT.email}>
+  <script slot="head" type="application/ld+json" set:html={graph(
+    service({ name: 'English websites and buyer outreach', url: CANONICAL.en + '/export-services/', provider: 'hq', area: 'CN', description: 'Setup and monthly buyer outreach for Chinese manufacturers. See prices, responsibilities and terms.', offers: [
+      { name: 'Setup', currency: 'CNY', price: 19800 },
+      { name: 'Buyer outreach', currency: 'CNY', price: 4800, perMonth: true },
+    ] }), faqPage(faq),
+  )} />
+  <ExporterServices title="English websites and buyer outreach" offer={offer} minimum="Setup is ¥19,800. The minimum six-month outreach term costs ¥28,800, for a combined fee of ¥48,600. Outreach is prepaid at ¥14,400 per quarter." groups={groups} faqTitle="Common questions" faq={faq} auditHref="/exporters/" auditLink="Back to the Overseas Buyer Perspective Audit" />
+</Page>
