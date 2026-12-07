@@ -1,0 +1,63 @@
+---
+// A phone cannot scan its own screen and the u.wechat.com link does not open WeChat from a mobile browser, so offer the
+// ID to copy. Where copying is blocked, show the ID selected for a long press. Hidden without JavaScript.
+import { EXPORT_CONTACT } from '../site';
+
+interface Props {
+  label: string;
+  done: string;
+  blocked: string;
+}
+const { label, done, blocked } = Astro.props;
+---
+
+<button type="button" class="btn ghost copy-wechat" data-copy={EXPORT_CONTACT.wechat} data-done={done} data-blocked={blocked} hidden>{label}</button>
+<span class="copy-note" role="status"></span>
+
+<script>
+  const copyText = async (value: string) => {
+    try {
+      await navigator.clipboard.writeText(value);
+      return true;
+    } catch {
+      // Older in-app browsers have no clipboard API: try the selection command before giving up.
+      const box = document.createElement('textarea');
+      box.value = value;
+      box.readOnly = true;
+      box.style.cssText = 'position:fixed;opacity:0';
+      document.body.append(box);
+      box.select();
+      box.setSelectionRange(0, value.length);
+      let ok = false;
+      try {
+        ok = document.execCommand('copy');
+      } catch {}
+      box.remove();
+      return ok;
+    }
+  };
+
+  for (const button of document.querySelectorAll<HTMLButtonElement>('button.copy-wechat')) {
+    const note = button.nextElementSibling as HTMLElement;
+    const value = button.dataset.copy!;
+    button.hidden = false;
+    button.addEventListener('click', async () => {
+      if (await copyText(value)) {
+        button.textContent = button.dataset.done!;
+        note.replaceChildren();
+        return;
+      }
+      const id = document.createElement('b');
+      id.textContent = value;
+      note.replaceChildren(button.dataset.blocked!, id);
+      getSelection()?.selectAllChildren(id);
+    });
+  }
+</script>
+
+<style>
+  .copy-wechat { cursor: pointer; min-height: 44px; }
+  .copy-wechat[hidden], .copy-note:empty { display: none; }
+  .copy-note { flex-basis: 100%; font-size: 15px; color: var(--ash); }
+  .copy-note :global(b) { -webkit-user-select: all; user-select: all; font-size: 18px; color: var(--ink); }
+</style>

@@ -1,11 +1,13 @@
 ---
 // All text from ../../copy.ts. Ryan's personal WeChat QR (2026-10-10, stopgap until a 成都寰桥 WeCom exists; then swap in
-// the WeCom 联系我 QR and 获客链接). WECHAT_ADD is what the QR encodes, for visitors on the phone that shows the code.
+// the WeCom 联系我 QR and 获客链接). A phone cannot scan its own screen, and the u.wechat.com link the QR encodes does
+// not open WeChat from a mobile browser, so phone visitors copy the ID. Without JavaScript the ID stays selectable.
 // The consent box is unticked and required (PIPL cross-border transfer); notice text from Kenny + review.
 import Page from '../../../shared/layouts/Page.astro';
 import { t } from '../../copy';
+import { EXPORT_CONTACT } from '../../../shared/site';
+import CopyWeChat from '../../../shared/components/CopyWeChat.astro';
 const c = t.contact;
-const WECHAT_ADD = 'https://u.wechat.com/kDcPaJvlTbMLftYAp85RVaE?s=2';
 ---
 <Page title={c.title} description={c.description} path="/contact/">
   <div class="wrap page-head"><h1 class="display h1">{c.h1}</h1></div>
@@ -14,7 +16,9 @@ const WECHAT_ADD = 'https://u.wechat.com/kDcPaJvlTbMLftYAp85RVaE?s=2';
       <div class="s-4 wecom">
         <p>{c.wecom}</p>
         <img class="qr" src="/images/wechat-qr.png" width="200" height="200" alt={c.qrAlt} />
-        <p><a href={WECHAT_ADD}>{c.wecomLink} →</a></p>
+        <p class="wechat-id"><span>{c.wechatId}<span class="id">{EXPORT_CONTACT.wechat}</span></span>
+          <CopyWeChat label={c.copy} done={c.copied} blocked={c.copyBlocked} /></p>
+        <p class="muted">{c.phoneAdd}</p>
       </div>
       <form class="s-8 form" method="post" action="/api/contact/">
         <h2 class="label">{c.formTitle}</h2>
@@ -31,6 +35,8 @@ const WECHAT_ADD = 'https://u.wechat.com/kDcPaJvlTbMLftYAp85RVaE?s=2';
   </section>
 </Page>
 <style>
+  .wechat-id { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; margin: 0 0 8px; }
+  .wechat-id .id { -webkit-user-select: all; user-select: all; }
   .qr { display: block; width: 200px; height: 200px; border-radius: 6px; margin: 16px 0; }
   .form { display: grid; gap: 16px; max-width: 640px; }
   .form label { display: grid; gap: 6px; font-size: 15px; }
