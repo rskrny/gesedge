@@ -225,7 +225,10 @@ export const t = {
     "send": "发送",
     "sent": "已收到，我们会通过微信或电话回复你。",
     "failed": "没发出去，请加微信。",
-    "wecomLink": "在手机上打开微信添加",
+    "phoneAdd": "在手机上看到本页时，复制微信号，到微信的“添加朋友”里粘贴搜索。",
+    "wechatId": "微信号：",
+    "copy": "复制",
+    "copied": "已复制",
     "qrAlt": "Ryan 的微信二维码"
   },
   "privacy": {
