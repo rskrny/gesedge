@@ -111,6 +111,9 @@ export const t = {
     email: '把官网发给 Ryan',
     wechat: '微信号：',
     wechatFounder: '（Ryan，寰桥创始人）',
+    copy: '复制微信号',
+    copied: '已复制',
+    copyBlocked: '自动复制失败，请长按微信号复制：',
     firstFinding: '先把官网发给我，我免费指出一处问题，附上截图。',
     sampleLabel: '寰桥自建演示，供应商与产品均为虚构。',
     searchLabel: '买家先搜什么',
@@ -225,10 +228,11 @@ export const t = {
     "send": "发送",
     "sent": "已收到，我们会通过微信或电话回复你。",
     "failed": "没发出去，请加微信。",
-    "phoneAdd": "在手机上看到本页时，复制微信号，到微信的“添加朋友”里粘贴搜索。",
+    "phoneAdd": "在手机上打开本页时，点“复制微信号”，再到微信“添加朋友”的搜索框里粘贴。",
     "wechatId": "微信号：",
-    "copy": "复制",
+    "copy": "复制微信号",
     "copied": "已复制",
+    "copyBlocked": "自动复制失败，请长按微信号复制：",
     "qrAlt": "Ryan 的微信二维码"
   },
   "privacy": {

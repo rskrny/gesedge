@@ -1,5 +1,6 @@
 ---
 import { EXPORT_CONTACT, HOST, SITE } from '../site';
+import CopyWeChat from './CopyWeChat.astro';
 
 const english = {
   title: 'Would a buyer ask your factory for a quote?',
@@ -10,6 +11,9 @@ const english = {
   email: 'Send Ryan your website',
   wechat: 'WeChat ID: ',
   wechatFounder: ' (Ryan, founder of Huanqiao)',
+  copy: 'Copy WeChat ID',
+  copied: 'Copied',
+  copyBlocked: 'This browser blocked copying. Press and hold the ID to copy it: ',
   firstFinding: 'Send me your website and I’ll point out one issue with a screenshot, free of charge.',
   sampleLabel: 'A Huanqiao demo with a fictional supplier',
   searchLabel: 'What the buyer searches for',
@@ -58,6 +62,7 @@ const productPhoto = '/bearing-audit-demo.webp';
     <div class="hero-actions">
       <a class="btn" href={email}>{c.email}</a>
       <a class="wechat" href={wechatHref}>{c.wechat}{EXPORT_CONTACT.wechat}{c.wechatFounder}</a>
+      <CopyWeChat label={c.copy} done={c.copied} blocked={c.copyBlocked} />
     </div>
     <p class="first-finding">{c.firstFinding}</p>
   </div>
