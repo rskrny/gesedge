@@ -6,6 +6,7 @@ import { BOOKING, CANONICAL } from '../../shared/site';
 import { service, faqPage, graph } from '../../shared/schema';
 import Snapshot from '../components/Snapshot.astro';
 
+const supportHours = '9am to 6pm China Standard Time, Monday to Friday, excluding public holidays in China';
 const faq = [
   { q: 'Do you work with companies outside the US?', a: 'These services are for US companies. Companies in China work with our sister company, <span lang="zh-CN">成都寰桥</span>, which offers the same kind of systems and bills in RMB. See <a href="/china/">For companies in China</a>.' },
   { q: 'Where does my data go?', a: 'Before a build starts, the contract says where the system runs, who can access it, how it is backed up, and how it is handed over if you stop working with us.' },
@@ -65,6 +66,7 @@ const faq = [
           <h3 class="label">Price</h3>
           <p>Review $2,500, credited to the build if you go ahead. Builds from $15,000, half upfront. Support is $750 a month for monitoring or $1,500 a month with a limited improvement allowance. <a href="#support">See support terms</a>.</p>
           <p><a href="/work/#email-triage">Example: email triage for a refurbishment group →</a></p>
+          <p><a href="#access">US data access, support and handover ↓</a></p>
         </div>
       </div>
     </div>
@@ -136,6 +138,28 @@ const faq = [
     </div>
   </section>
 
+  <section id="access" aria-labelledby="access-title">
+    <div class="wrap">
+      <h2 id="access-title" class="display h2 sec-title">Who can see your orders?</h2>
+      <div class="svc-body">
+        <div>
+          <h3 class="label">Where the system runs</h3>
+          <p>We built one US team’s mail desk inside its Microsoft account. Tell us if your system must run in your Microsoft tenant or your own US cloud account. For each build, the contract sets the hosting location and backup arrangements.</p>
+          <h3 class="label">Access from China</h3>
+          <p>Our developers work in Chengdu. The contract sets two boundaries. Which mailboxes can the system read? Can anyone supporting it from China read messages, inspect logs or open backups?</p>
+          <p>If live data must stay with your US staff, we can discuss a different way to diagnose faults. Your team removes customer details from logs and we work through the problem with test records. The scope and price depend on that arrangement.</p>
+        </div>
+        <div>
+          <h3 class="label">If a run stalls during your workday</h3>
+          <p>If an approval is missing, keep the order on hold. For approved orders, check the buyer’s message against your order records before entering anything by hand. Flag any manual entries so the person restarting the run can check for duplicates.</p>
+          <p>Our <a href="#support">support hours</a> fall overnight for most US teams. We investigate failed runs from {supportHours}.</p>
+          <h3 class="label">If you change providers</h3>
+          <p>You keep the written plan from the review. Full ownership of custom code is a separate contract term from delivery of the source files. The handover agreement spells out which files, setup instructions and account permissions go to your next developer.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section id="support">
     <div class="wrap">
       <h2 class="display h2 sec-title">Monthly support terms</h2>
@@ -149,7 +173,7 @@ const faq = [
         </div>
         <div>
           <h3 class="label">Hours and response</h3>
-          <p>Support hours are 9am to 6pm China Standard Time, Monday to Friday, excluding public holidays in China. We acknowledge requests within one business day during those hours and agree the next action. Resolution time depends on the fault.</p>
+          <p>Support hours are {supportHours}. We acknowledge requests within one business day during those hours and agree the next action. Resolution time depends on the fault.</p>
           <h3 class="label">When a run or data source fails</h3>
           <p>We notify you by email and investigate during support hours. New data sources, changes to a provider’s interface and work beyond the included hours need a separate quote and your approval. Hosting, model usage and other provider fees are billed at cost.</p>
         </div>

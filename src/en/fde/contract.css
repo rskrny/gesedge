@@ -86,28 +86,49 @@ body:has(#contract) .site-head .btn {background:var(--press);color:white;border:
 }
 @media(max-width:800px) {
   .bench,.letter,.context {grid-template-columns:1fr;gap:24px;max-width:560px}
-  .bench {padding-block:16px 52px;min-height:auto;gap:18px}
+  .bench {padding-block:14px 52px;min-height:auto;gap:14px}
   body:has(#contract) .site-head {gap:0;justify-content:space-between}
   body:has(#contract) .site-head .switch {display:none}
   body:has(#contract) .site-head .home svg {width:92px}
   body:has(#contract) .site-head ul {gap:0 14px;justify-content:space-between}
   body:has(#contract) .site-head nav a {font-size:14px}
   .opening {margin-bottom:0}
-  .legend {margin-bottom:6cqw}
-  #contract .slip {padding-block:4cqw}
-  #contract .slip strong {font-size:17cqw}
+  .legend {margin-bottom:14px}
+  .po {transform:translateX(-1%) rotate(2deg)}
+  .terms {transform:translateX(1%) rotate(-1deg)}
+  .slip div {gap:4px}
+  .slip div span:last-child {white-space:nowrap}
+  #contract .slip {
+    display:grid;grid-template-columns:1fr auto;align-items:center;gap:5px 3cqw;
+    padding:11px 3cqw;font-size:14px;
+  }
+  #contract .slip strong {grid-area:1/2/3/3;font-size:clamp(24px,8.25cqw,42px)}
+  .seam {height:12cqw}
+  .opening .promise {margin:8px 0 0}
+  .opening .eyebrow {margin-bottom:8px}
+  #reason:empty {display:none}
+  #outcome:has(#reason:empty) {margin-bottom:10px}
   .decisions {font-size:16px}
   .opening h1 {font-size:clamp(29px,8.3vw,39px);max-width:none}
   .pitch {font-size:17px;margin:12px 0 0}
   .papers {grid-area:auto;padding:0 1.5%}
   .legend,.caption {font-size:14px}
-  .caption {margin-top:5cqw}
+  .caption {margin-top:12px}
   .letter h2 {max-width:none}
   .actions {gap:4px}
+  .actions button:only-child {flex:1}
+  .actions:has([data-do="yes"]) button:first-child {flex-basis:100%}
+  .decisions:has([data-do="compare"]) #source-order {margin-top:8px}
   .actions button {font-size:16px}
   .actions button:first-child {padding-inline:14px}
-  .slip {padding-inline:4cqw}
   #contract select {font-size:16px}
+}
+@media(max-width:380px){
+  .opening :is(.pitch,.promise) {font-size:16px}
+}
+@media(max-width:360px){
+  .slip div {display:block}
+  .slip div span:last-child {display:block}
 }
 @media(prefers-reduced-motion:reduce){
   #contract *,#contract *::before,#contract *::after {animation:none!important;transition:none!important}
@@ -152,6 +173,7 @@ body:has(#contract) .site-head .btn {background:var(--press);color:white;border:
 .steps p {margin-top:.3em}
 .steps h3:not(:first-child) {margin-top:1.35em}
 .evidence {align-items:center}
+.evidence .access-link {display:block;width:fit-content;padding-block:12px}
 .evidence figure {margin:0}
 .evidence img {border:1px solid #b8ae9c;width:100%}
 .evidence figcaption {margin-top:.55em;color:#51483e;font-size:15px}
