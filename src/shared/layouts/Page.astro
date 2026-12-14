@@ -16,6 +16,7 @@ interface Props {
   alt?: string; // equivalent page on the other site, for hreflang
   noindex?: boolean;
   footerEmail?: string;
+  inquiry?: string;
 }
 const { title, description, path, noindex, footerEmail = EMAIL } = Astro.props;
 const alt = ZH_LIVE ? Astro.props.alt : undefined; // no cross-site links until both sites are live
@@ -78,7 +79,7 @@ const here = (href: string) => path.startsWith(href);
       {/* The other site sits beside the call button, out of the nav, so on phones the nav fits one row and nothing
           sits alone above the H1 (2026-11-19 readiness review). */}
       {ZH_LIVE && <a class="switch" href={switchLink.href} hreflang={switchLink.hreflang} lang={switchLink.lang}>{switchLink.label}</a>}
-      {zh ? <a class="btn" href="/contact/">{t.cta}</a> : <a class="btn" href={BOOKING}>Book a call</a>}
+      {zh ? <a class="btn" href="/contact/">{t.cta}</a> : Astro.props.inquiry ? <a class="btn" href={Astro.props.inquiry}>Email an example</a> : <a class="btn" href={BOOKING}>Book a call</a>}
     </header>
     <main id="main">
       <slot />
